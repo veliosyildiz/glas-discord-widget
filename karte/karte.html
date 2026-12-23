@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- Glas-Karte fuer das Widget. Fuer das eigene Hintergrundbild unten bei .hinten background durch url(bild.png) mit passender Position ersetzen,
+     dann mit Chrome als PNG speichern (transparent):
+     chrome --headless=new --hide-scrollbars --default-background-color=00000000 --window-size=340,526 --screenshot=skin/discord.png karte/karte.html -->
+<style>
+html,body{margin:0;background:transparent;overflow:hidden}
+.karte{position:absolute;left:20px;top:20px;width:300px;height:476px;border-radius:34px;overflow:hidden;box-shadow:0 8px 16px rgba(0,0,0,.28)}
+.hinten{position:absolute;inset:-50px;filter:blur(16px) saturate(1.2);background:radial-gradient(circle at 25% 60%,#7b4fd0 0,transparent 55%),radial-gradient(circle at 90% 20%,#46277f 0,transparent 60%),linear-gradient(160deg,#6a4a9c,#4a2a94 45%,#3b2470)}
+.glas{position:absolute;inset:0;border-radius:34px;background:linear-gradient(135deg,rgba(255,255,255,.27),rgba(255,255,255,.10) 45%,rgba(255,255,255,.18)),rgba(30,14,66,.30);box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.7),inset -1.5px -1.5px 1px rgba(255,255,255,.36),inset 0 0 24px rgba(255,255,255,.13)}
+</style>
+<div class="karte"><div class="hinten"></div><div class="glas"></div></div>
