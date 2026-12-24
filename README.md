@@ -8,6 +8,7 @@ Rainmeter-Widget für Windows 11: zeigt deinen Discord-Sprachchannel und wer ger
 - Profilbild und Name, grüner Ring bei allen, die sprechen
 - Symbole für „stumm“ und „hört nichts“
 - bis 8 Leute als Liste, darüber als Kacheln (bis 16)
+- auch als große Fassung (`DiscordGross.ini`, 960 × 952), zum Beispiel für einen zweiten Monitor beim Spielen
 - läuft über Ereignisse statt ständigem Nachfragen, braucht kaum Leistung
 
 ## Einrichten

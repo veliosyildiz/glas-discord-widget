@@ -13,6 +13,7 @@ class Dc{
  static string Rein(string s){var b=new StringBuilder();foreach(char c in s??""){if(c<' ')b.Append(' ');else{b.Append(c);if(c=='#'||c=='['||c=='%')b.Append('\u200B');}if(b.Length>60)break;}return b.ToString().Trim();}
  // --- Rainmeter anstossen
  [StructLayout(LayoutKind.Sequential)]struct CD{public IntPtr d;public int n;public IntPtr p;}[DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern IntPtr FindWindow(string k,string t);[DllImport("user32.dll")]static extern IntPtr SendMessageTimeout(IntPtr h,int m,IntPtr w,ref CD l,int f,int ms,out IntPtr r);
+ static void Skins(string f){Bang("!CommandMeasure Logik \""+f+"\" \""+skin+"\"");if(skin==@"Glas\Discord")Bang("!CommandMeasure Logik \""+f+"\" \"Glas\\DiscordGross\"");}
  static void Bang(string s){var h=FindWindow("DummyRainWClass",null);if(h==IntPtr.Zero)return;var q=Marshal.StringToHGlobalUni(s);try{var c=new CD{d=(IntPtr)1,n=(s.Length+1)*2,p=q};IntPtr r;SendMessageTimeout(h,0x4A,IntPtr.Zero,ref c,2,500,out r);}finally{Marshal.FreeHGlobal(q);}}
  // --- Bilder: rund ausgeschnitten, ohne Bild die Anfangsbuchstaben auf lila Verlauf
  static void Rund(Action<Graphics,GraphicsPath> malen,string ziel){using(var b=new Bitmap(128,128,PixelFormat.Format32bppArgb)){using(var g=Graphics.FromImage(b))using(var w=new GraphicsPath()){g.SmoothingMode=SmoothingMode.AntiAlias;g.InterpolationMode=InterpolationMode.HighQualityBicubic;g.PixelOffsetMode=PixelOffsetMode.HighQuality;g.TextRenderingHint=TextRenderingHint.AntiAlias;w.AddEllipse(1,1,126,126);malen(g,w);}var t=ziel+".tmp";b.Save(t,ImageFormat.Png);if(File.Exists(ziel))File.Delete(ziel);File.Move(t,ziel);}}
@@ -26,9 +27,9 @@ class Dc{
  // --- Ausgabe fuer das Widget
  static void Zeige(string st){status=st;var z=new StringBuilder(st+"\t"+Rein(kanalName)+"\t"+Rein(server)+"\t"+leute.Count);plaetze.Clear();if(st=="AN"){var l=leute.Values.OrderBy(q=>q.name,StringComparer.CurrentCultureIgnoreCase).ThenBy(q=>q.id).ToList();int n=l.Count>16?15:l.Count;
    for(int i=0;i<n;i++){plaetze.Add(l[i].id);z.Append("\n"+Rein(l[i].name)+"\t"+Bild(l[i])+"\t"+(l[i].taub?2:l[i].stumm?1:0)+"\t"+(redet.Contains(l[i].id)?1:0));}if(l.Count>16)z.Append("\nweitere\t"+Buchstaben("mehr"+(l.Count-15),"+"+(l.Count-15))+"\t0\t0");}
-  neu=rede=false;string t=z.ToString();if(t==altText)return;altText=t;altRede=Rede();try{File.WriteAllText(Path.Combine(ort,"discord.txt"),t,new UTF8Encoding(false));Bang("!CommandMeasure Logik \"Neu()\" \""+skin+"\"");}catch{altText="";}}
+  neu=rede=false;string t=z.ToString();if(t==altText)return;altText=t;altRede=Rede();try{File.WriteAllText(Path.Combine(ort,"discord.txt"),t,new UTF8Encoding(false));Skins("Neu()");}catch{altText="";}}
  static string Rede(){return string.Concat(plaetze.Select(q=>redet.Contains(q)?"1":"0"));}
- static void ZeigeRede(){rede=false;string r=Rede();if(r==altRede)return;altRede=r;altText="";Bang("!CommandMeasure Logik \"Reden('"+r+"')\" \""+skin+"\"");}
+ static void ZeigeRede(){rede=false;string r=Rede();if(r==altRede)return;altRede=r;altText="";Skins("Reden('"+r+"')");}
  // --- Zugang
  static void Lade(){zugang=erneuern=null;try{var f=Path.Combine(dc,"zugang.bin");if(!File.Exists(f))return;var z=Encoding.UTF8.GetString(ProtectedData.Unprotect(File.ReadAllBytes(f),null,DataProtectionScope.CurrentUser)).Split('\n');if(z[0]!=id)return;zugang=z[1];erneuern=z[2];ablauf=new DateTime(long.Parse(z[3]),DateTimeKind.Utc);}catch{Log("Zugang nicht lesbar");}}
  static void Sichere(){File.WriteAllBytes(Path.Combine(dc,"zugang.bin"),ProtectedData.Protect(Encoding.UTF8.GetBytes(id+"\n"+zugang+"\n"+erneuern+"\n"+ablauf.Ticks),null,DataProtectionScope.CurrentUser));}
